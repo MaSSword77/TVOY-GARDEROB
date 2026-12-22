@@ -129,12 +129,37 @@
       .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 600; padding: 11px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; box-shadow: 0 10px 28px rgba(24,22,20,0.2); }
 
       @media (max-width: 780px) {
-        .admin-wrap { padding: 18px 14px 56px; }
-        .prod-row { grid-template-columns: 64px minmax(0, 1fr); }
-        .prod-thumb { width: 64px; height: 84px; }
-        .prod-actions { grid-column: 1 / -1; justify-content: flex-start; }
+        .admin-wrap { padding: 16px 14px 56px; }
+        .topbar { gap: 12px; padding-bottom: 16px; margin-bottom: 16px; }
+        .topbar h1 { font-size: 26px; }
+        .topbar > div:last-child { width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; }
+        .topbar > div:last-child .btn { width: 100%; }
+        .toolbar { gap: 10px; }
+        .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+        .tab { text-align: center; padding: 9px 10px; }
+        .toolbar > div:last-child { width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; }
+        .toolbar > div:last-child .btn { width: 100%; padding: 10px 10px; font-size: 12px; }
+        .filter-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+        .filter-bar .input, .filter-bar select { max-width: none; width: 100%; }
+        .prod-row { grid-template-columns: 68px minmax(0, 1fr); gap: 12px 14px; padding: 14px; }
+        .prod-thumb { width: 68px; height: 90px; }
+        .prod-name { font-size: 15px; }
+        .prod-actions {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: 1fr auto auto;
+          gap: 8px;
+          padding-top: 12px;
+          border-top: 1px solid var(--hairline);
+        }
+        .prod-actions [data-edit] { grid-column: 1 / 2; }
+        .prod-actions [data-toggle] { grid-column: 1 / 2; }
+        .prod-actions [data-del] { grid-column: 2 / 4; }
+        .modal-box { padding: 20px 16px; border-radius: 16px; }
         .editor-grid, .fields-grid { grid-template-columns: 1fr; }
-        .photo-preview { max-width: 220px; }
+        .photo-preview { max-width: 180px; margin: 0 auto; }
+        .modal-foot { flex-direction: column; align-items: stretch; }
+        .modal-foot > div { width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; }
       }
     </style>
   </head>
