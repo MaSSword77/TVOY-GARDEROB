@@ -17,8 +17,13 @@ const GARDEROB_CONFIG = {
     phoneHref: "tel:+79066129680"
   },
   freeShippingMinItems: 3,
+  owner: {
+    pin: "1234"
+  },
   storageKeys: {
-    cart: "tvoy_garderob_murom_cart_v1"
+    cart: "tvoy_garderob_murom_cart_v1",
+    catalog: "tvoy_garderob_murom_catalog_v1",
+    orders: "tvoy_garderob_murom_orders_v1"
   },
   categories: [
     { id: "all", label: "Все позиции" },

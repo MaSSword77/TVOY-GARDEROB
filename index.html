@@ -129,7 +129,7 @@
           </div>
         </div>
 
-        <div class="hero-gallery-col">
+        <div id="heroGalleryCol" class="hero-gallery-col">
           <button type="button" class="hero-photo-main" data-quickview="shuba-mink-120" aria-label="Эко-шуба под норку 120 см — подробнее">
             <img src="./assets/images/item-shuba-mink.jpg" alt="Эко-шуба под норку 120 см — Твой Гардероб" />
             <span class="hero-photo-bar">
@@ -188,40 +188,11 @@
                 Выберите 3 любые вещи в корзину — и доставка по России СДЭК, Почтой России или через Ozon будет бесплатной.
               </p>
 
-              <div class="lookbook-items">
-                <button type="button" class="lookbook-row" data-quickview="parka-goose-down">
-                  <span>
-                    <strong>Зимняя куртка с натуральным мехом</strong>
-                    <small>Гусиный пух · Размеры S, M, L</small>
-                  </span>
-                  <span class="tabular lookbook-price">8 500 ₽ ↗</span>
-                </button>
-                <button type="button" class="lookbook-row" data-quickview="shuba-mink-120">
-                  <span>
-                    <strong>Эко-шуба под норку (120 см)</strong>
-                    <small>Шоколад · Размеры 44–52</small>
-                  </span>
-                  <span class="tabular lookbook-price">6 500 ₽ ↗</span>
-                </button>
-                <button type="button" class="lookbook-row" data-quickview="shuba-hood-winter">
-                  <span>
-                    <strong>Зимняя эко-шуба с объёмным капюшоном</strong>
-                    <small>3 оттенка · Размеры 42–50</small>
-                  </span>
-                  <span class="tabular lookbook-price">6 000 ₽ ↗</span>
-                </button>
-                <button type="button" class="lookbook-row" data-quickview="cardigan-peplum">
-                  <span>
-                    <strong>Стильная кофта-кардиган этого сезона</strong>
-                    <small>Единый размер 42/48 · 7 цветов</small>
-                  </span>
-                  <span class="tabular lookbook-price">2 500 ₽ ↗</span>
-                </button>
-              </div>
+              <div id="highlightsList" class="lookbook-items"></div>
             </div>
 
             <div class="lookbook-foot">
-              <a href="#catalog" class="text-link">Смотреть все 9 позиций каталога ↓</a>
+              <a id="highlightsCountLink" href="#catalog" class="text-link">Смотреть все позиции каталога ↓</a>
             </div>
           </div>
         </div>
@@ -308,6 +279,7 @@
       <div class="container footer-bottom">
         <span class="tabular">© 2026 · ТВОЙ ГАРДЕРОБ · МУРОМ · @tvoy_garderob_y_Di</span>
         <div class="footer-legal">
+          <a href="./admin.html" class="footer-link">Панель владельца</a>
           <button type="button" class="footer-link" data-legal="privacy">Политика конфиденциальности</button>
           <button type="button" class="footer-link" data-legal="offer">Условия заказа и доставки</button>
         </div>

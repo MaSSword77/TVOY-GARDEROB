@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель владельца — Твой Гардероб (Муром)</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>
+      :root {
+        --bg: #f7f4ef;
+        --surface: #ffffff;
+        --surface-tint: #efeae1;
+        --ink: #181614;
+        --ink-soft: #575049;
+        --ink-muted: #8a8278;
+        --accent: #c6331a;
+        --hairline: rgba(24, 22, 20, 0.12);
+        --hairline-strong: rgba(24, 22, 20, 0.24);
+        --font: "Manrope", "Inter", -apple-system, sans-serif;
+        --font-display: "Cormorant Garamond", Georgia, serif;
+      }
+      [hidden] { display: none !important; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.55; }
+      button, input, select, textarea { font-family: inherit; }
+      .tabular { font-variant-numeric: tabular-nums; }
+
+      /* PIN Screen */
+      .pin-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+      .pin-card { width: 100%; max-width: 390px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; padding: 34px 30px; box-shadow: 0 20px 50px rgba(24, 22, 20, 0.06); }
+      .pin-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+      .pin-brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--hairline); }
+      .pin-brand span { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+      .pin-card h1 { margin: 0 0 6px; font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1.1; }
+      .pin-card p { margin: 0 0 20px; color: var(--ink-muted); font-size: 13px; }
+
+      /* Inputs & Buttons */
+      .input, select, textarea {
+        width: 100%;
+        padding: 11px 14px;
+        background: var(--bg);
+        border: 1px solid var(--hairline-strong);
+        color: var(--ink);
+        border-radius: 11px;
+        font-size: 14px;
+      }
+      textarea { min-height: 76px; resize: vertical; }
+      .input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        padding: 10px 18px; border-radius: 999px; border: 1px solid var(--ink);
+        background: var(--ink); color: #fff; font-size: 13px; font-weight: 500;
+        cursor: pointer; text-decoration: none; white-space: nowrap;
+      }
+      .btn:hover { background: var(--accent); border-color: var(--accent); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--hairline-strong); }
+      .btn-ghost:hover { background: var(--surface-tint); border-color: var(--ink); color: var(--ink); }
+      .btn-danger { background: transparent; color: var(--accent); border-color: rgba(198, 51, 26, 0.35); }
+      .btn-danger:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .btn-sm { padding: 7px 13px; font-size: 12px; }
+      .err { color: var(--accent); margin-top: 10px; font-size: 13px; }
+
+      /* Admin Layout */
+      .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 26px 24px 72px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); margin-bottom: 22px; }
+      .topbar-left { display: flex; align-items: center; gap: 14px; }
+      .topbar-left img { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--hairline); }
+      .topbar h1 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1.05; }
+      .status-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: var(--surface-tint); font-size: 11px; color: var(--ink-soft); }
+      .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f855a; }
+      .status-dot.is-local { background: #b7791f; }
+
+      .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tab { padding: 9px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline-strong); color: var(--ink-soft); font-size: 13px; font-weight: 500; cursor: pointer; }
+      .tab.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .panel { display: none; }
+      .panel.is-active { display: block; }
+
+      .filter-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+      .filter-bar .input { max-width: 280px; background: var(--surface); }
+      .filter-bar select { max-width: 210px; background: var(--surface); }
+
+      /* Product Cards in Admin */
+      .products-list { display: flex; flex-direction: column; gap: 12px; }
+      .prod-row {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+        gap: 18px;
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        padding: 14px 18px;
+      }
+      .prod-row.is-hidden { opacity: 0.56; }
+      .prod-thumb { width: 76px; height: 100px; border-radius: 10px; object-fit: cover; object-position: center 15%; background: var(--surface-tint); border: 1px solid var(--hairline); }
+      .prod-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .prod-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+      .pill-tag { padding: 3px 9px; border-radius: 999px; background: var(--surface-tint); font-size: 11px; color: var(--ink-soft); }
+      .pill-tag.is-paused { background: rgba(198, 51, 26, 0.12); color: var(--accent); }
+      .prod-meta { margin-top: 4px; font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 12px; }
+      .prod-price { font-weight: 700; color: var(--ink); }
+      .prod-desc-preview { margin-top: 5px; font-size: 12px; color: var(--ink-muted); max-width: 68ch; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .prod-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+
+      /* Orders */
+      .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; }
+      .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .muted { color: var(--ink-muted); font-size: 12px; }
+
+      /* Product Editor Modal */
+      .modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(24, 22, 20, 0.48); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; overflow-y: auto; }
+      .modal-box { width: 100%; max-width: 780px; max-height: 94vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--hairline); border-radius: 22px; padding: 28px; }
+      .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 20px; }
+      .modal-head h2 { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 400; }
+      .editor-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: start; }
+      .photo-box { display: flex; flex-direction: column; gap: 10px; }
+      .photo-preview { width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; object-fit: cover; object-position: center 15%; background: var(--surface-tint); border: 1px solid var(--hairline); }
+      .fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .field { display: flex; flex-direction: column; gap: 5px; }
+      .field.is-full { grid-column: 1 / -1; }
+      .field label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+      .color-row { display: flex; gap: 8px; align-items: center; }
+      .color-picker { width: 44px; height: 42px; padding: 2px; border-radius: 10px; border: 1px solid var(--hairline-strong); background: var(--bg); cursor: pointer; flex-shrink: 0; }
+      .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+      .check-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+
+      .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 600; padding: 11px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; box-shadow: 0 10px 28px rgba(24,22,20,0.2); }
+
+      @media (max-width: 780px) {
+        .admin-wrap { padding: 18px 14px 56px; }
+        .prod-row { grid-template-columns: 64px minmax(0, 1fr); }
+        .prod-thumb { width: 64px; height: 84px; }
+        .prod-actions { grid-column: 1 / -1; justify-content: flex-start; }
+        .editor-grid, .fields-grid { grid-template-columns: 1fr; }
+        .photo-preview { max-width: 220px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PIN Login -->
+    <section id="pinScreen" class="pin-screen">
+      <div class="pin-card">
+        <div class="pin-brand">
+          <img src="./assets/images/logo.png" alt="Твой Гардероб" />
+          <span>ТВОЙ ГАРДЕРОБ</span>
+        </div>
+        <h1>Панель владельца</h1>
+        <p>Управление товарами, ценами, описаниями, фото и заказами магазина.</p>
+        <form id="pinForm">
+          <input id="pinInput" type="password" inputmode="numeric" class="input" placeholder="Введите PIN-код (1234)" required />
+          <div style="margin-top: 14px; display: flex; gap: 10px;">
+            <button type="submit" class="btn" style="flex: 1;">Войти</button>
+            <a href="./index.html" class="btn btn-ghost">На сайт</a>
+          </div>
+          <div id="pinErr" class="err" hidden>Неверный PIN-код</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin App -->
+    <main id="adminApp" class="admin-wrap" hidden>
+      <div class="topbar">
+        <div class="topbar-left">
+          <img src="./assets/images/logo.png" alt="Твой Гардероб" />
+          <div>
+            <h1>Управление каталогом</h1>
+            <div class="status-pill">
+              <span id="serverDot" class="status-dot is-local"></span>
+              <span id="serverStatusText">Проверка подключения...</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="./index.html" class="btn btn-ghost btn-sm">Открыть магазин ↗</a>
+          <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm">Выйти</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs">
+          <button type="button" class="tab is-active" data-tab="catalog">Товары (<span id="catalogCount">0</span>)</button>
+          <button type="button" class="tab" data-tab="orders">Заказы (<span id="ordersCount">0</span>)</button>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="addProductBtn" type="button" class="btn">+ Добавить товар</button>
+          <button id="resetCatalogBtn" type="button" class="btn btn-ghost btn-sm">Сбросить к исходным</button>
+        </div>
+      </div>
+
+      <!-- Tab: Catalog -->
+      <section id="tab-catalog" class="panel is-active">
+        <div class="filter-bar">
+          <input id="searchInput" type="search" class="input" placeholder="Поиск по названию..." />
+          <select id="catFilter">
+            <option value="all">Все категории</option>
+            <option value="outerwear">Верхняя одежда</option>
+            <option value="suits">Костюмы</option>
+            <option value="base">Деним и база</option>
+          </select>
+        </div>
+        <div id="productsList" class="products-list"></div>
+      </section>
+
+      <!-- Tab: Orders -->
+      <section id="tab-orders" class="panel">
+        <div id="ordersList"></div>
+      </section>
+    </main>
+
+    <!-- Add / Edit Product Modal -->
+    <div id="editorOverlay" class="modal-overlay" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="editorHeading">
+        <div class="modal-head">
+          <h2 id="editorHeading">Новый товар</h2>
+          <button id="closeEditorBtn" type="button" class="btn btn-ghost btn-sm">Закрыть ✕</button>
+        </div>
+
+        <form id="productForm" novalidate>
+          <div class="editor-grid">
+            <div class="photo-box">
+              <img id="edPreview" src="./assets/images/item-shuba-mink.jpg" alt="Превью товара" class="photo-preview" />
+              <label class="btn btn-ghost btn-sm" style="width: 100%; cursor: pointer;">
+                <span>Загрузить новое фото</span>
+                <input id="edFile" type="file" accept="image/*" hidden />
+              </label>
+              <div class="field">
+                <label for="edImageUrl">Или ссылка / путь к фото</label>
+                <input id="edImageUrl" type="text" class="input" placeholder="./assets/images/..." />
+              </div>
+              <div id="edUploadStatus" class="muted"></div>
+            </div>
+
+            <div class="fields-grid">
+              <div class="field is-full">
+                <label for="edName">Название товара *</label>
+                <input id="edName" type="text" class="input" placeholder="Например: Зимняя эко-шуба с поясом" required />
+              </div>
+
+              <div class="field">
+                <label for="edCategory">Категория</label>
+                <select id="edCategory">
+                  <option value="outerwear">Верхняя одежда</option>
+                  <option value="suits">Костюмы</option>
+                  <option value="base">Деним и база</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="edPrice">Цена (₽) *</label>
+                <input id="edPrice" type="number" min="0" step="50" class="input tabular" placeholder="6500" required />
+              </div>
+
+              <div class="field">
+                <label for="edBadge">Бейдж на фото (необязательно)</label>
+                <input id="edBadge" type="text" class="input" placeholder="Хит сезона / Новинка" />
+              </div>
+
+              <div class="field">
+                <label for="edSizes">Размеры через запятую</label>
+                <input id="edSizes" type="text" class="input" placeholder="42, 44, 46, 48" />
+              </div>
+
+              <div class="field is-full">
+                <label for="edColorName">Оттенки и цвет точки</label>
+                <div class="color-row">
+                  <input id="edColorHex" type="color" class="color-picker" value="#3E2920" aria-label="Цвет точки" />
+                  <input id="edColorName" type="text" class="input" placeholder="Шоколад / Молочный / Чёрный" />
+                </div>
+              </div>
+
+              <div class="field is-full">
+                <label for="edDesc">Описание товара</label>
+                <textarea id="edDesc" placeholder="Короткое описание силуэта и посадки..."></textarea>
+              </div>
+
+              <div class="field is-full">
+                <label for="edDetails">Детали (длина, состав, особенности)</label>
+                <input id="edDetails" type="text" class="input" placeholder="Длина 120 см. Пояс и карманы в комплекте." />
+              </div>
+            </div>
+          </div>
+
+          <div id="edError" class="err" role="alert"></div>
+
+          <div class="modal-foot">
+            <label class="check-inline">
+              <input id="edAvailable" type="checkbox" checked />
+              <span>Показывать на сайте (в наличии)</span>
+            </label>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" id="cancelEditorBtn" class="btn btn-ghost">Отмена</button>
+              <button type="submit" class="btn">Сохранить товар</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./config.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>
