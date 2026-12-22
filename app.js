@@ -331,7 +331,8 @@
       renderCatalog();
     });
 
-    document.querySelectorAll(".lookbook-row[data-quickview]").forEach((btn) => {
+    document.querySelectorAll("[data-quickview]").forEach((btn) => {
+      if (btn.closest("#catalogGrid")) return;
       btn.addEventListener("click", () => openQuickView(btn.getAttribute("data-quickview")));
     });
 
